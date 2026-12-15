@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيقي الإسلامي</title>
+<meta name="claude:search" content="تطبيق إسلامي بالعربية: قسم للقرآن الكريم، ومكتبة للكتب والمسائل، وبحث، وقسم للأسئلة الشرعية بالأدلة. النسخة الأولى فيها عينة من السور القصيرة للتجربة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F2F4F7;--card:#FFFFFF;--ink:#14213D;--mute:#5B6677;--line:#D5DAE1;--acc:#1F6F78;--accbg:#E1F0F1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1621;--card:#162231;--ink:#E8EEF5;--mute:#9AA8B8;--line:#27374A;--acc:#5CC2C9;--accbg:#18323A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1621;--card:#162231;--ink:#E8EEF5;--mute:#9AA8B8;--line:#27374A;--acc:#5CC2C9;--accbg:#18323A;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 96px}
+h1{font-size:1.5rem;margin:8px 0 2px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:.95rem}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--mute);font:inherit;font-size:.9rem;padding:8px 2px;border-radius:10px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--accbg);color:var(--acc);font-weight:700}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer;text-align:right}
+.row small{color:var(--mute)}
+.ayah{font-family:"Amiri Quran",serif;font-size:1.7rem;line-height:2.4;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 14px;margin:12px 0}
+.back{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;padding:4px 0;margin-bottom:6px}
+.note{background:var(--accbg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:.9rem;margin:12px 0}
+input[type=search]{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.soon{opacity:.65;cursor:default}
+.hit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.hit b{color:var(--acc)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var SURAHS=[
+{n:"الفاتحة",a:["بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ","ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ","ٱلرَّحْمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوْمِ ٱلدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"]},
+{n:"العصر",a:["وَٱلْعَصْرِ","إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ","إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ"]},
+{n:"الكوثر",a:["إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ","فَصَلِّ لِرَبِّكَ وَٱنْحَرْ","إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"]},
+{n:"الإخلاص",a:["قُلْ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمْ يَلِدْ وَلَمْ يُولَدْ","وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"]},
+{n:"الفلق",a:["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]},
+{n:"الناس",a:["قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ","ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ","مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"]}
+];
+var TABS=[["quran","القرآن"],["library","المكتبة"],["search","بحث"],["ask","اسأل"]];
+var tab="quran",open=-1,q="";
+var app=document.getElementById("app"),nav=document.getElementById("nav");
+function strip(s){return s.normalize("NFD").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function head(t,s){app.appendChild(el("h1","",t));app.appendChild(el("p","sub",s))}
+function go(t){tab=t;open=-1;draw()}
+function draw(){
+ app.innerHTML="";nav.innerHTML="";
+ TABS.forEach(function(t){var b=el("button","",t[1]);b.setAttribute("aria-current",String(t[0]===tab));b.onclick=function(){go(t[0])};nav.appendChild(b)});
+ if(tab==="quran")quran();else if(tab==="library")library();else if(tab==="search")search();else ask();
+}
+function quran(){
+ if(open>=0){
+  var s=SURAHS[open],b=el("button","back","‹ كل السور");b.onclick=function(){open=-1;draw()};app.appendChild(b);
+  app.appendChild(el("h1","","سورة "+s.n));
+  s.a.forEach(function(a,i){app.appendChild(el("div","ayah",a+" ﴿"+(i+1)+"﴾"))});
+  return;
+ }
+ head("القرآن الكريم","عينة للتجربة: ست سور قصيرة.");
+ SURAHS.forEach(function(s,i){var r=el("button","row","");r.appendChild(el("span","",s.n));r.appendChild(el("small","",s.a.length+" آيات"));r.onclick=function(){open=i;draw();scrollTo(0,0)};app.appendChild(r)});
+ app.appendChild(el("div","note","المصحف كاملاً يُضاف في الخطوة التالية من مصدر معتمد، مثل مجمع الملك فهد لطباعة المصحف الشريف."));
+}
+function library(){
+ head("المكتبة","كتب العلماء ومسائلهم، كل قسم لوحده.");
+ ["الكتب","المسائل والفتاوى"].forEach(function(n){var r=el("div","row soon","");r.appendChild(el("span","",n));r.appendChild(el("small","","فارغ الآن"));app.appendChild(r)});
+ app.appendChild(el("div","note","أول كتاب نضيفه هو الذي تختاره أنت. بعدها يظهر هنا مع زر تحميل للقراءة بدون إنترنت."));
+}
+function search(){
+ head("بحث","ابحث في كل ما هو داخل التطبيق.");
+ var i=el("input");i.type="search";i.placeholder="اكتب كلمة أو آية";i.value=q;app.appendChild(i);
+ var box=el("div");app.appendChild(box);
+ function run(){
+  q=i.value;box.innerHTML="";var k=strip(q.trim());if(!k)return;var n=0;
+  SURAHS.forEach(function(s){s.a.forEach(function(a,j){if(strip(a).indexOf(k)>-1){n++;var h=el("div","hit");h.appendChild(el("b","","سورة "+s.n+" ﴿"+(j+1)+"﴾"));h.appendChild(el("div","",a));box.appendChild(h)}})});
+  if(!n)box.appendChild(el("div","note","لا توجد نتائج لهذه الكلمة في المحتوى الحالي."));
+ }
+ i.oninput=run;run();
+}
+function ask(){
+ head("اسأل","اكتب مسألتك فيجيبك بالدليل ونقل العلماء.");
+ var i=el("input");i.type="search";i.placeholder="مثال: نمت عن الصلاة فماذا أفعل؟";i.disabled=true;app.appendChild(i);
+ app.appendChild(el("div","note","هذا القسم لم يُفعَّل بعد. يعمل بعد أن نضيف الكتب والفتاوى، لأنه سيجيب منها فقط وينقل النص مع اسم الكتاب، وإن لم يجد يقول: الله أعلم."));
+}
+draw();
+</script>
+</body>
+</html>
